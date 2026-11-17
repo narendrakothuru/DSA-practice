@@ -1,0 +1,29 @@
+from unicodedata import digit
+
+
+    
+s = input("Enter the string: ")
+
+letter = ""
+digit_sum = 0
+for ch in s:
+    if ch.isdigit():
+        digit_sum += int(ch)
+    else:
+        letter += ch
+result = ""
+used = ""
+while len(used) < len(letter):
+    max_count = 0
+    max_char = ""
+    for ch in letter:
+        if ch not in used:
+            count = letter.count(ch)
+            if count > max_count:
+                max_count = count
+                max_char = ch
+    result += max_char * max_count
+    used += max_char
+result += str(digit_sum)
+print("Result: ",result)
+print("Digit Sum: ",digit_sum)
