@@ -1,0 +1,18 @@
+from operator import add
+
+
+num = int(input("enter the number: "))
+original = num
+#seen =set()                                # create a empty set
+while num != 1 and num != 4:     #while num != 1 and num not in seen:    
+    #seen.add (num)                        # add the num into set
+    total = 0
+    while num > 0:
+        digit = num % 10                   # last digit ni repersenting
+        total = total + digit * digit      # ex: square the num 
+        num = num // 10                    # remove the last digit
+    num = total
+if num == 1:
+    print(original,"Happy")
+else:
+    print(original,"Not happy")
