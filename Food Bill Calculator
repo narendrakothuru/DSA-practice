@@ -1,0 +1,16 @@
+food=input("veg or non-veg: ")
+quantity=int(input("enter quantity: "))
+distance=float(input("enter distance: "))
+if food=="v":
+    price=5
+elif food=="n":
+    price=10
+foodcost=price*quantity
+if distance<=3:
+    delivery=0
+elif distance>3 and distance<=6:
+    delivery=1
+else:
+    delivery=2
+bill = foodcost + delivery
+print("Total bill amount: ", bill)
