@@ -1,0 +1,39 @@
+n = (int(input("enter the elements: ")))
+arr = []
+
+for i in range(n):
+  arr.append(int(input("enter elements: ")))
+freq = {}
+
+max_count = 0
+for i in range(n):
+  offset = min(i,n-1-i)
+  value = arr[i]-offset
+  
+  if value in freq:
+        freq[value] += 1
+  else:
+    freq[value] = 1
+
+best_start = max(freq, key=freq.get)
+max_count = freq[best_start]
+  # count = 0
+  # for j in range(n):
+  #   other_offset = min (j,n-1-i)
+  #   other_value = arr[j] - other_offset
+  #   if value == other_value:
+  #     count += 1
+
+  # if count > max_count:
+  #   max_count = count
+  #   best_start = value
+
+changes = n - max_count
+mount = []
+
+for i in range(n):
+    offset = min(i, n - 1 - i)
+    mount.append(best_start + offset)
+
+print("Min changes:", changes)
+print("Mou array:", mount)
